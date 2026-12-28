@@ -1,0 +1,632 @@
+.activation-modal {
+  --activation-primary: #244b37;
+  --activation-text: #203c2d;
+  --activation-muted: #68766c;
+  --activation-border: #dce4db;
+  --activation-surface: #ffffff;
+  --activation-accent: #e7f0e4;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  width: 100%;
+  min-height: 100%;
+  padding: 28px;
+
+  background: #f5f7f4;
+  color: var(--activation-text);
+}
+
+/* Introduction */
+
+.activation-intro h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+}
+
+.activation-intro p {
+  margin: 0;
+  color: var(--activation-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Product type */
+
+.activation-type-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activation-label,
+.activation-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--activation-text);
+}
+
+.activation-segmented {
+  display: flex;
+  gap: 4px;
+
+  padding: 4px;
+  background: #e8ede6;
+  border: 1px solid var(--activation-border);
+  border-radius: 10px;
+}
+
+.activation-type-section .activation-segmented {
+  width: 300px;
+  max-width: 100%;
+}
+
+.activation-segmented button {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+
+  color: var(--activation-muted);
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.activation-segmented button.selected {
+  background: #ffffff;
+  color: var(--activation-primary);
+  box-shadow: 0 1px 4px rgba(32, 60, 45, 0.1);
+}
+
+/* Selection grid */
+
+.activation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 20px;
+}
+
+.activation-panel {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--activation-surface);
+  border: 1px solid var(--activation-border);
+  border-radius: 14px;
+
+  overflow: hidden;
+}
+
+.activation-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 18px;
+  border-bottom: 1px solid var(--activation-border);
+}
+
+.activation-panel-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  background: var(--activation-accent);
+  color: #46764b;
+  border-radius: 10px;
+}
+
+.activation-panel-header h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.activation-panel-header p {
+  margin: 0;
+  color: var(--activation-muted);
+  font-size: 12px;
+}
+
+.activation-count {
+  margin-left: auto;
+  padding: 5px 9px;
+
+  background: #f0f3ee;
+  color: var(--activation-muted);
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Scrollable lists */
+
+.activation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  height: 300px;
+  padding: 12px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c3d0c0 transparent;
+}
+
+/* Selection entries */
+
+.activation-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 64px;
+  flex-shrink: 0;
+  padding: 12px;
+
+  border: 1px solid #e3e8e1;
+  border-radius: 10px;
+  background: #ffffff;
+
+  color: var(--activation-text);
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 100ms ease;
+}
+
+.activation-entry:hover {
+  background: #f7faf5;
+  border-color: #afcca9;
+}
+
+.activation-entry.selected {
+  background: #eaf3e7;
+  border-color: #89be63;
+}
+
+.activation-entry:active {
+  transform: scale(0.985);
+}
+
+.activation-avatar,
+.activation-product-icon {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  background: #eef2eb;
+  color: #46764b;
+  border-radius: 9px;
+
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.activation-avatar {
+  border-radius: 50%;
+}
+
+.activation-entry-name {
+  flex: 1;
+  min-width: 0;
+
+  font-size: 14px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.activation-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.activation-product-id {
+  font-size: 11px;
+  color: var(--activation-muted);
+  overflow-wrap: anywhere;
+}
+
+.activation-selection {
+  display: grid;
+  place-items: center;
+
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-left: auto;
+
+  border: 1px solid #cdd8ca;
+  border-radius: 50%;
+  color: #ffffff;
+}
+
+.activation-entry.selected .activation-selection {
+  background: #46764b;
+  border-color: #46764b;
+}
+
+/* Empty and loading states */
+
+.activation-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 100%;
+  padding: 20px;
+
+  color: var(--activation-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.activation-spinner {
+  animation: activation-spin 800ms linear infinite;
+}
+
+@keyframes activation-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Configuration */
+
+.activation-configuration {
+  padding: 20px;
+
+  background: var(--activation-surface);
+  border: 1px solid var(--activation-border);
+  border-radius: 14px;
+}
+
+.activation-configuration h3,
+.activation-summary h3 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.activation-config-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: end;
+}
+
+.activation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.activation-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+
+  background: #f9fbf8;
+  border: 1px solid var(--activation-border);
+  border-radius: 9px;
+
+  color: var(--activation-text);
+  font-size: 16px;
+}
+
+.activation-field input:focus {
+  outline: none;
+  border-color: #89be63;
+  box-shadow: 0 0 0 3px rgba(137, 190, 99, 0.15);
+}
+
+/* Summary */
+
+.activation-summary {
+  padding: 20px;
+
+  background: #edf3ea;
+  border: 1px solid var(--activation-border);
+  border-radius: 12px;
+}
+
+.activation-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 10px 0;
+  border-bottom: 1px solid #dce4db;
+
+  font-size: 13px;
+}
+
+.activation-summary-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activation-summary-row span {
+  color: var(--activation-muted);
+  flex-shrink: 0;
+}
+
+.activation-summary-row strong {
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Error */
+
+.activation-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 16px;
+
+  background: #fcebea;
+  border: 1px solid #efc6c6;
+  border-radius: 10px;
+
+  color: #a53737;
+  font-size: 14px;
+}
+
+.activation-error svg {
+  flex-shrink: 0;
+}
+
+/* Footer */
+
+.activation-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--activation-border);
+}
+
+.activation-footer-message {
+  margin-right: auto;
+  color: var(--activation-muted);
+  font-size: 12px;
+}
+
+.activation-cancel,
+.activation-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 46px;
+  padding: 12px 20px;
+
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    transform 100ms ease;
+}
+
+.activation-cancel {
+  background: #ffffff;
+  border: 1px solid var(--activation-border);
+  color: var(--activation-muted);
+}
+
+.activation-cancel:hover {
+  background: #eef2eb;
+}
+
+.activation-submit {
+  background: var(--activation-primary);
+  border: 1px solid var(--activation-primary);
+  color: #ffffff;
+}
+
+.activation-submit:hover:not(:disabled) {
+  background: #326448;
+}
+
+.activation-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.activation-modal button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .activation-modal {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .activation-grid {
+    gap: 12px;
+  }
+
+  .activation-panel-header {
+    padding: 14px;
+  }
+
+  .activation-list {
+    height: 260px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .activation-modal {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .activation-intro h2 {
+    font-size: 22px;
+  }
+
+  .activation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activation-type-section .activation-segmented {
+    width: 100%;
+  }
+
+  .activation-list {
+    height: 230px;
+  }
+
+  .activation-config-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .activation-configuration,
+  .activation-summary {
+    padding: 16px;
+  }
+
+  .activation-footer {
+    flex-wrap: wrap;
+  }
+
+  .activation-footer-message {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .activation-submit {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activation-modal button {
+    transition: none;
+  }
+
+  .activation-spinner {
+    animation: none;
+  }
+}
+
+/* Multiplier selector */
+
+.activation-multipliers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.activation-multiplier {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px;
+
+  background: #f9fbf8;
+  border: 1px solid var(--activation-border);
+  border-radius: 9px;
+
+  color: var(--activation-muted);
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.activation-multiplier:hover:not(:disabled) {
+  background: #eef3eb;
+  border-color: #afcca9;
+}
+
+.activation-multiplier.selected {
+  background: var(--activation-accent);
+  border-color: #89be63;
+  color: var(--activation-primary);
+}
+
+.activation-multiplier:focus-visible {
+  outline: 2px solid #89be63;
+  outline-offset: 2px;
+}
+
+.activation-modal,
+.activation-field input {
+  box-sizing: border-box;
+}
+
+@media (max-width: 400px) {
+  .activation-multipliers {
+    gap: 4px;
+  }
+
+  .activation-multiplier {
+    min-height: 44px;
+    padding: 6px;
+  }
+}
