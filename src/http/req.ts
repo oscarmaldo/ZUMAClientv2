@@ -1,7 +1,7 @@
-const BASE_URL = 'http://localhost:3001';
+const BASE_URL = 'http://192.168.1.248:3001';
 const TEMP_URL = 'http://76.82.54.89:3001';
 
-const AMAZON_BASE_URL = 'http://localhost:3006';
+const AMAZON_BASE_URL = 'http://192.168.1.248:3006';
 const AMAZON_TEMP_URL = 'http://76.82.54.89:3006';
 
 // 0 = Localhost
