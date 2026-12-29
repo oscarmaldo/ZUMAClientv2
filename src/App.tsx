@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import {
   Boxes,
   ArrowLeftRight,
@@ -15,6 +14,8 @@ import {
 import ACTIVATION_MODAL from "./Screens/activation.modal";
 import Main_Shipment from "./Screens/shipment.modal";
 import AMAZON_MODAL from "./Screens/amazon.print";
+import BARCODE_MODAL from "./Screens/label_modal";
+import HISTORY_MODAL from "./Screens/histroy_log_modal";
 
 import "./App.css";
 
@@ -46,8 +47,8 @@ const operations = [
   },
   {
     id: "label",
-    title: "Print Label",
-    description: "Generate and print product labels.",
+    title: "Generate Barcodes",
+    description: "Generate and print product barcode labels.",
     icon: Printer,
   },
 ] as const;
@@ -78,13 +79,11 @@ function App() {
             <div className="brand-icon">
               <Boxes size={25} />
             </div>
-
             <div className="brand-text">
               <h1>ZUMA</h1>
               <span>Inventory Management</span>
             </div>
           </div>
-
           <div className="server-status">
             <span className="status-dot" />
             Not connected
@@ -94,18 +93,13 @@ function App() {
 
       <main className="dashboard">
         <section className="dashboard-intro">
-          <span className="eyebrow">
-            Workspace / Overview
-          </span>
-
+          <span className="eyebrow">Workspace / Overview</span>
           <h2>Inventory operations</h2>
-
           <p>Manage products, shipments and label printing.</p>
         </section>
 
         <div className="section-header">
           <h3>Quick actions</h3>
-
           <button
             type="button"
             className="refresh-button"
@@ -131,13 +125,8 @@ function App() {
                   <div className="operation-icon">
                     <Icon size={27} strokeWidth={1.8} />
                   </div>
-
-                  <ArrowUpRight
-                    size={20}
-                    className="operation-arrow"
-                  />
+                  <ArrowUpRight size={20} className="operation-arrow" />
                 </div>
-
                 <div className="operation-card-content">
                   <h3>{operation.title}</h3>
                   <p>{operation.description}</p>
@@ -155,16 +144,11 @@ function App() {
           <div className="history-icon">
             <History size={23} />
           </div>
-
           <div className="history-content">
             <h3>Recent activity</h3>
             <p>View inventory transaction history</p>
           </div>
-
-          <ChevronRight
-            size={22}
-            className="history-arrow"
-          />
+          <ChevronRight size={22} className="history-arrow" />
         </button>
 
         <footer className="dashboard-footer">
@@ -174,7 +158,6 @@ function App() {
       </main>
 
       {/* Product Activation */}
-
       {activeModal === "activation" && (
         <ACTIVATION_MODAL
           visible={true}
@@ -188,7 +171,6 @@ function App() {
       )}
 
       {/* Shipment */}
-
       {activeModal === "shipment" && (
         <Main_Shipment
           visible={true}
@@ -202,7 +184,6 @@ function App() {
       )}
 
       {/* Amazon Print */}
-
       {activeModal === "amazon" && (
         <AMAZON_MODAL
           visible={true}
@@ -215,9 +196,31 @@ function App() {
         />
       )}
 
-      {/* Print Label — pending */}
+      {/* Barcode Generation */}
+      {activeModal === "label" && (
+        <BARCODE_MODAL
+          visible={true}
+          set_visible={(visible) => {
+            if (!visible) closeModal();
+          }}
+          title="Barcode Generation"
+          refresh={refreshVersion}
+          modal_completion={closeModal}
+        />
+      )}
 
-      {/* History Log — pending */}
+      {/* History Log */}
+      {activeModal === "history" && (
+        <HISTORY_MODAL
+          visible={true}
+          set_visible={(visible) => {
+            if (!visible) closeModal();
+          }}
+          title="Transaction History"
+          refresh={refreshVersion}
+          modal_completion={closeModal}
+        />
+      )}
     </div>
   );
 }

@@ -21,7 +21,7 @@ import {
   getLabelQuantity,
   MAX_LABELS_PER_JOB,
   openLabelPDF,
-  readAmazonPDF,
+  mergeAmazonPDFs,
   readAmazonProducts,
   reservePrintTab,
 } from "./amazon.labels.ts";
@@ -54,7 +54,6 @@ export default function AMAZON_MODAL({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [quantity, setQuantity] = useState("1");
-  const [multiplier, setMultiplier] = useState("1");
 
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState<BusyMode | null>(null);
@@ -78,7 +77,7 @@ export default function AMAZON_MODAL({
   );
 
   const disabled = busy !== null || loading || editor !== null || deleteTarget !== null;
-  const totalLabels = getLabelQuantity(quantity, multiplier);
+  const totalLabels = getLabelQuantity(quantity);
   const canPrint = Boolean(selected?.upc) &&
     !disabled && !loadError && !readyPDF && totalLabels !== null;
 
@@ -87,7 +86,6 @@ export default function AMAZON_MODAL({
     setSelectedId(null);
     setSearch("");
     setQuantity("1");
-    setMultiplier("1");
     setEditor(null);
     setDraft(emptyProduct);
     setDeleteTarget(null);
@@ -260,18 +258,18 @@ export default function AMAZON_MODAL({
 
     console.log("[AMAZON PRINT REQUEST]", payload);
 
-    void http.printAmazonLabel(payload, (response) => {
+    void http.printAmazonLabel(payload, async (response) => {
       console.log("[AMAZON PRINT RESPONSE]", response);
       let pdf: Uint8Array;
       try {
-        pdf = readAmazonPDF(response);
+        pdf = await mergeAmazonPDFs(response);
       } catch (error) {
         tab.close();
         fail(error);
         return;
       }
 
-      // Keep the exact server PDF if the browser tab was closed or blocked.
+      // Keep the merged PDF if the browser tab was closed or blocked.
       setReadyPDF(pdf);
       try {
         openLabelPDF(tab, pdf);
@@ -335,7 +333,7 @@ export default function AMAZON_MODAL({
           <section className="amazon-panel amazon-finished">
             <Check size={28} />
             <h3>Label PDF received</h3>
-            <p>Open the server PDF without generating the labels again.</p>
+            <p>Open the merged PDF without generating the labels again.</p>
             {actionError && <div className="amazon-error" role="alert">{actionError}</div>}
             <button type="button" className="amazon-primary" disabled={!!busy} onClick={reopenPDF}>
               <Printer size={18} /> Open label PDF
@@ -397,22 +395,9 @@ export default function AMAZON_MODAL({
                 </div>
                 <label className="amazon-field">
                   Quantity
-                  <input type="number" inputMode="numeric" min={1} step={1} value={quantity} disabled={disabled} onChange={(event) => setQuantity(event.target.value)} />
+                  <input type="number" inputMode="numeric" min={1} max={MAX_LABELS_PER_JOB} step={1} value={quantity} disabled={disabled} onChange={(event) => setQuantity(event.target.value)} />
                 </label>
-                <label className="amazon-field">
-                  Multiplier
-                  <input type="number" inputMode="numeric" min={1} step={1} value={multiplier} disabled={disabled} onChange={(event) => setMultiplier(event.target.value)} />
-                </label>
-                <div className="amazon-preset" aria-label="Multiplier presets">
-                  {[1, 2, 3, 4, 5, 6].map((value) => (
-                    <button type="button" aria-pressed={multiplier === String(value)} className={multiplier === String(value) ? "selected" : ""} disabled={disabled} onClick={() => setMultiplier(String(value))} key={value}>{value}</button>
-                  ))}
-                </div>
-                <div className="amazon-selected">
-                  <span>Total labels</span>
-                  <strong>{totalLabels === null ? "—" : totalLabels}</strong>
-                </div>
-                <p className="amazon-hint">Quantity × multiplier. Up to {MAX_LABELS_PER_JOB} labels per print job.</p>
+                <p className="amazon-hint">Up to {MAX_LABELS_PER_JOB} labels per print job.</p>
               </section>
             </div>
 

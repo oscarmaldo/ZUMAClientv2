@@ -1,3 +1,4 @@
+import { PDFDocument } from "pdf-lib";
 import type { AmazonProduct } from "../http/req";
 
 // Protect the service and the tablet from accidental massive print jobs.
@@ -85,18 +86,24 @@ export const readAmazonProducts = (response: unknown): AmazonProduct[] => {
   return products;
 };
 
-export const getLabelQuantity = (quantity: string, multiplier: string): number | null => {
-  const valid = (value: string) =>
-    /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) > 0;
+export const getLabelQuantity = (
+  quantity: string,
+  multiplier = "1",
+): number | null => {
+  if (!/^\d+$/.test(quantity) || !/^\d+$/.test(multiplier)) return null;
 
-  if (!valid(quantity) || !valid(multiplier)) return null;
+  const count = Number(quantity);
+  const copies = Number(multiplier);
+  if (!Number.isSafeInteger(count) || count <= 0 ||
+      !Number.isSafeInteger(copies) || copies <= 0) return null;
 
-  const total = Number(quantity) * Number(multiplier);
-  return Number.isSafeInteger(total) && total <= MAX_LABELS_PER_JOB ? total : null;
+  const total = count * copies;
+  return Number.isSafeInteger(total) && total > 0 && total <= MAX_LABELS_PER_JOB
+    ? total
+    : null;
 };
 
-// The print endpoint merges the label PDFs on the server.
-// Extract its single completed PDF without rendering, copying pages or merging.
+// Decode an individual PDF, preserving support for existing response formats.
 export const readAmazonPDF = (response: unknown): Uint8Array => {
   checkResponse(response);
 
@@ -175,6 +182,68 @@ export const readAmazonPDF = (response: unknown): Uint8Array => {
   }
 
   return bytes;
+};
+
+// Merge the server's array of individual PDFs into a single print job.
+export const mergeAmazonPDFs = async (response: unknown): Promise<Uint8Array> => {
+  checkResponse(response);
+
+  const collect = (value: unknown): Uint8Array[] => {
+    if (Array.isArray(value)) {
+      if (value.length === 0) throw new Error("The Amazon service returned no PDF.");
+
+      // A byte array belongs to one document, not a list of documents.
+      if (value.every((byte) => typeof byte === "number")) {
+        return [readAmazonPDF(value)];
+      }
+
+      return value.flatMap(collect);
+    }
+
+    const item = asRecord(value);
+    if (item) {
+      checkResponse(item);
+      if (item.type === "Buffer") return [readAmazonPDF(item)];
+
+      const nested =
+        item.barcodeBuffer ??
+        item.barcodeBuffers ??
+        item.mergedPdfBuffer ??
+        item.mergedPDF ??
+        item.mergedPdf ??
+        item.pdfBuffer ??
+        item.pdfBuffers ??
+        item.pdfs ??
+        item.pdf ??
+        item.buffer ??
+        item.data;
+
+      if (nested !== undefined && nested !== null) return collect(nested);
+    }
+
+    return [readAmazonPDF(value)];
+  };
+
+  const buffers = collect(response);
+
+  // Already a complete PDF: keep the original bytes.
+  if (buffers.length === 1) return buffers[0];
+
+  const merged = await PDFDocument.create();
+
+  for (const bytes of buffers) {
+    const document = await PDFDocument.load(bytes);
+    const pages = await merged.copyPages(document, document.getPageIndices());
+    for (const page of pages) {
+      merged.addPage(page);
+    }
+  }
+
+  if (merged.getPageCount() === 0) {
+    throw new Error("The Amazon service returned no label pages.");
+  }
+
+  return merged.save();
 };
 
 // Call during a button click, before the asynchronous request (important on iPad).

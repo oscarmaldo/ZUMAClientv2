@@ -1,0 +1,312 @@
+/* Scope to the barcode modal so activation styles remain untouched. */
+.barcode-modal {
+  --bm-text: #172534;
+  --bm-muted: #667587;
+  --bm-line: #e1e7ee;
+  --bm-surface: #f6f8fb;
+  --bm-accent: #2563eb;
+  --bm-accent-soft: #eff6ff;
+  color: var(--bm-text);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.barcode-modal *, .barcode-modal *::before, .barcode-modal *::after {
+  box-sizing: border-box;
+}
+.barcode-modal h2, .barcode-modal h3, .barcode-modal p { margin: 0; }
+.barcode-modal button, .barcode-modal input { font: inherit; }
+.barcode-modal button { cursor: pointer; }
+.barcode-modal button:disabled { cursor: not-allowed; opacity: .55; }
+.barcode-modal button:focus-visible, .barcode-modal input:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.barcode-modal .activation-intro h2 { font-size: 23px; font-weight: 700; letter-spacing: -.025em; }
+.barcode-modal .activation-intro p { color: var(--bm-muted); font-size: 14px; margin-top: 5px; }
+.barcode-modal .activation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.barcode-modal .activation-panel {
+  border: 1px solid var(--bm-line);
+  border-radius: 14px;
+  background: #fff;
+  min-width: 0;
+  overflow: hidden;
+}
+.barcode-modal .activation-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+  border-bottom: 1px solid var(--bm-line);
+}
+.barcode-modal .activation-panel-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.barcode-modal .activation-panel-header p {
+  font-size: 12px;
+  color: var(--bm-muted);
+  margin-top: 3px;
+}
+.barcode-modal .activation-panel-icon {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--bm-accent);
+  background: var(--bm-accent-soft);
+  border-radius: 11px;
+}
+.barcode-modal .activation-count {
+  margin-left: auto;
+  border-radius: 20px;
+  padding: 4px 8px;
+  background: var(--bm-surface);
+  color: var(--bm-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.barcode-modal .activation-panel > .activation-field { padding: 12px 12px 0; }
+.barcode-modal .activation-list {
+  height: 265px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.barcode-modal .activation-entry {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: #fff;
+  color: var(--bm-text);
+  text-align: left;
+  transition: background .15s, border-color .15s;
+}
+.barcode-modal .activation-entry:hover:not(:disabled) { background: var(--bm-surface); }
+.barcode-modal .activation-entry.selected {
+  border-color: #93b7ff;
+  background: var(--bm-accent-soft);
+}
+.barcode-modal .activation-avatar,
+.barcode-modal .activation-product-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #edf1f7;
+  color: #4b617c;
+  font-weight: 700;
+}
+.barcode-modal .activation-entry.selected .activation-avatar,
+.barcode-modal .activation-entry.selected .activation-product-icon {
+  color: var(--bm-accent);
+  background: #dbeafe;
+}
+.barcode-modal .activation-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.barcode-modal .activation-entry-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.barcode-modal .activation-product-id { color: var(--bm-muted); font-size: 11px; }
+.barcode-modal .activation-selection {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  flex: 0 0 21px;
+  height: 21px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: white;
+}
+.barcode-modal .activation-entry.selected .activation-selection {
+  background: var(--bm-accent);
+  border-color: var(--bm-accent);
+}
+.barcode-modal .activation-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-direction: column;
+  color: var(--bm-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.barcode-modal .activation-configuration,
+.barcode-modal .activation-summary {
+  padding: 16px;
+  border: 1px solid var(--bm-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.barcode-modal .activation-configuration h3,
+.barcode-modal .activation-summary h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.barcode-modal .activation-config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 20px;
+  align-items: start;
+}
+.barcode-modal .activation-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.barcode-modal .activation-field label,
+.barcode-modal .activation-label {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+.barcode-modal .activation-field input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--bm-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--bm-text);
+  font-size: 14px;
+  padding: 10px 12px;
+}
+.barcode-modal .activation-field input:focus {
+  border-color: var(--bm-accent);
+  outline: 2px solid #dbeafe;
+  outline-offset: 0;
+}
+.barcode-modal .activation-field input::placeholder { color: #94a3b8; }
+.barcode-modal .activation-multipliers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.barcode-modal .activation-multiplier {
+  min-height: 42px;
+  padding: 5px;
+  border-radius: 8px;
+  border: 1px solid var(--bm-line);
+  background: white;
+  color: var(--bm-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.barcode-modal .activation-multiplier:hover:not(:disabled) { border-color: var(--bm-accent); }
+.barcode-modal .activation-multiplier.selected {
+  background: var(--bm-accent);
+  border-color: var(--bm-accent);
+  color: white;
+}
+.barcode-modal .activation-summary {
+  background: var(--bm-surface);
+}
+.barcode-modal .activation-summary h3 { margin-bottom: 10px; }
+.barcode-modal .activation-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--bm-line);
+}
+.barcode-modal .activation-summary-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.barcode-modal .activation-summary-row > span { color: var(--bm-muted); }
+.barcode-modal .activation-summary-row strong {
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.barcode-modal .activation-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.barcode-modal .activation-error svg { flex-shrink: 0; }
+.barcode-modal .activation-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--bm-line);
+  padding-top: 16px;
+}
+.barcode-modal .activation-cancel,
+.barcode-modal .activation-submit {
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 10px 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background .15s;
+}
+.barcode-modal .activation-cancel {
+  color: #475569;
+  border: 1px solid var(--bm-line);
+  background: white;
+}
+.barcode-modal .activation-cancel:hover:not(:disabled) { background: var(--bm-surface); }
+.barcode-modal .activation-submit {
+  color: white;
+  background: var(--bm-accent);
+  border: 1px solid var(--bm-accent);
+}
+.barcode-modal .activation-submit:hover:not(:disabled) { background: #1d4ed8; }
+.barcode-modal .activation-spinner { animation: barcode-spin .85s linear infinite; }
+@keyframes barcode-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 700px) {
+  .barcode-modal { padding: 16px; gap: 16px; }
+  .barcode-modal .activation-grid,
+  .barcode-modal .activation-config-grid { grid-template-columns: minmax(0, 1fr); }
+  .barcode-modal .activation-list { height: 220px; }
+  .barcode-modal .activation-footer > button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barcode-modal *, .barcode-modal *::before, .barcode-modal *::after {
+    transition: none !important;
+  }
+}
