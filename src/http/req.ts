@@ -5,7 +5,7 @@ const AMAZON_BASE_URL = "http://192.168.1.248:3006";
 const AMAZON_TEMP_URL = "http://76.82.54.89:3006";
 
 // 0 = Localhost; 1 = Remote server
-const USE_TEMP_URL: 0 | 1 = 1;
+const USE_TEMP_URL: 0 | 1 = 0;
 
 const base_url = USE_TEMP_URL ? TEMP_URL : BASE_URL;
 const amazon_url = USE_TEMP_URL ? AMAZON_TEMP_URL : AMAZON_BASE_URL;
